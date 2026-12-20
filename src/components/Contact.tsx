@@ -1,55 +1,38 @@
-"use client"
+"use client";
 
-export default function ContactSection() {
+import { useState } from "react";
+import { ArrowUpRight, Copy, Check } from "lucide-react";
+
+const email = "yaseenron070@gmail.com";
+
+export default function Contact() {
+  const [feedback, setFeedback] = useState("");
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setFeedback("Email copied");
+    } catch {
+      setFeedback("Select the address to copy it");
+    }
+    setTimeout(() => setFeedback(""), 2600);
+  }
+
   return (
-    <section id="contact" className="mx-auto w-full p-6 md:w-[700px] justify-center relative py-16">
-      {/* Pill badge */}
-      <div className="flex justify-center mb-6">
-        <span className="font-mono text-sm bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-4 py-1.5 rounded-full font-medium">
-          Contact
-        </span>
-      </div>
-
-      {/* Card */}
-      <div className="relative rounded-2xl border border-gray-200 dark:border-[#1e1e1e] overflow-hidden px-8 py-12 text-center">
-        {/* Dot grid background */}
-        <div
-          className="absolute inset-0 opacity-40 dark:opacity-20"
-          style={{
-            backgroundImage: "radial-gradient(circle, #a0a0a0 1px, transparent 1px)",
-            backgroundSize: "18px 18px",
-          }}
-        />
-        {/* Fade out edges */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-white/60 dark:from-[#0a0a0a]/60 dark:via-transparent dark:to-[#0a0a0a]/60" />
-        <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-transparent to-white/80 dark:from-[#0a0a0a]/80 dark:via-transparent dark:to-[#0a0a0a]/80" />
-
-        {/* Content */}
-        <div className="relative z-10">
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
-            Get in Touch
-          </h2>
-          <p className="text-gray-500 dark:text-[#888] leading-relaxed max-w-lg mx-auto">
-            Want to chat? Just shoot me a{" "}
-            <a
-              href="mailto:yaseenron070@gmail.com"
-              className="text-blue-500 hover:underline"
-            >
-              direct email
-            </a>{" "}
-            or reach out on{" "}
-            <a
-              href="https://www.linkedin.com/in/yaseen-ron/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 hover:underline"
-            >
-              LinkedIn
-            </a>{" "}
-            and I&apos;ll get back to you as soon as I can.
-          </p>
+    <section id="contact">
+      <div className="wrap section">
+        <svg width="54" height="40" viewBox="0 0 18 13" fill="currentColor" aria-hidden="true">
+          <path fillRule="evenodd" d="M0 0h18v13H0zm2 1v1h2v2h2v1h2v2h2V5h2V4h2V2h2V1zm-1 2v9h16V3h-2v2h-2v1h-2v2H7V6H5V5H3V3z"/>
+        </svg>
+        <h2>Have a project <em>in mind?</em></h2>
+        <p>Send me a short brief, your timeline and a rough budget.</p>
+        <div className="email">
+          <a href={"mailto:" + email + "?subject=Project%20inquiry"}>{email} <ArrowUpRight size={21}/></a>
+          <button onClick={copyEmail} aria-label="Copy email address" title="Copy email address">
+            {feedback === "Email copied" ? <Check size={18}/> : <Copy size={18}/>}
+          </button>
         </div>
+        <span role="status">{feedback}</span>
       </div>
     </section>
-  )
+  );
 }

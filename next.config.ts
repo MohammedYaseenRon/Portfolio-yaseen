@@ -1,30 +1,11 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "placeholder.com",
-      },
-    ],
-    formats: ["image/avif", "image/webp"],
-  },
-  experimental: {
-    optimizeCss: true,
-  },
-  compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
-  },
+const config: NextConfig = {
+  devIndicators: false,
+  turbopack: { root: process.cwd() },
+  images: { formats: ["image/avif", "image/webp"] },
   poweredByHeader: false,
   reactStrictMode: true,
-  compress: true,
 };
 
-export default nextConfig;
+export default config;
