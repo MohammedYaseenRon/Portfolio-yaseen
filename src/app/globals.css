@@ -32,8 +32,11 @@ svg {vertical-align:middle;flex-shrink:0}
 }
 .bar {display:grid;grid-template-columns:1fr auto 1fr;position:relative;height:96px;z-index:2}
 .brand {gap:13px;letter-spacing:-.045em;font-size:22px;font-weight:700;width:fit-content}
-.brand img {width:29px;height:auto}
-nav {gap:clamp(30px,3.3vw,54px);font-size:16px;color:#e4e4e4}
+.brand img {width:27px;height:auto}
+.brand span {white-space:nowrap;font-size:1.14em;letter-spacing:-.055em}
+.brand em {font-size:1.15em;letter-spacing:-.02em}
+
+nav {gap:clamp(22px,2.7vw,46px);font-size:16px;color:#e4e4e4}
 .resume {justify-self:end;gap:11px;border:1px solid #555;padding:11px 20px;border-radius:32px;font-size:15px;font-weight:550;background:#000a}
 .menu {display:none}
 .intro {margin-block:auto;padding:60px 0 106px}
@@ -102,6 +105,36 @@ body:has(dialog[open]) {overflow:hidden}
 #contact [role=status] {position:absolute;left:0;right:0;margin-top:12px;font-size:14px}
 footer {gap:28px;padding:34px 0;flex-wrap:wrap;border-top:1px solid #ddd}
 footer span {margin-right:auto}
+.agents {border-top:1px solid #d9d9d5;display:grid;grid-template-columns:42% 50%;gap:8%;align-items:center}
+.agentIntro p {margin:26px 0 32px;max-width:460px}
+.agentIntro a {display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid;padding-bottom:4px;font-weight:600}
+.demo {border:1px solid #dcdcd9;border-radius:16px;background:white;overflow:hidden;box-shadow:0 16px 45px #1111}
+.choices {display:flex;padding:8px;gap:4px;border-bottom:1px solid #ddd;background:#eeefed}
+.choices button {display:flex;align-items:center;justify-content:center;gap:9px;flex:1;font-size:15px;font-weight:550;padding:13px 0;border-radius:9px}
+.choices button:hover {background:#dededd}
+.choices button[aria-pressed=true] {background:#111;color:white}
+.choices button:focus-visible {outline-offset:1px}
+.workflow {padding:clamp(22px,3vw,44px)}
+.workflow span {color:#636363;font-size:14px}
+.workflow h3 {margin:6px 0 30px;font-size:clamp(24px,2vw,32px)}
+.workflow ol {list-style:none;padding:0}
+.workflow li {position:relative;display:grid;grid-template-columns:78px 1fr;gap:12px;padding-left:28px;line-height:1.55;color:#505052}
+.workflow b {font-weight:620;color:#171717}
+.workflow li+li {margin-top:24px}
+.workflow li:before {content:"";position:absolute;top:8px;left:0;width:9px;height:9px;background:#131313}
+.workflow li:not(:last-child):after {content:"";position:absolute;left:4px;top:17px;height:calc(100% + 15px);border-left:1px dashed #b4b4b4}
+@media(max-width:980px){
+  .agents {grid-template-columns:38% 57%;gap:5%}
+  .workflow li {grid-template-columns:1fr;gap:3px}
+}
+@media(max-width:760px){
+  .agents {grid-template-columns:1fr;gap:42px}
+  .choices button {font-size:14px;gap:5px}
+  .agentIntro p {margin:20px 0 24px}
+}
+@media(max-width:400px){
+  .choices button {flex-direction:column;gap:7px;font-size:13px}
+}
 @media(min-width:1700px){
   #home:before {background-size:1700px auto;background-position:center bottom;mask-image:linear-gradient(90deg,black calc(50% + 690px),transparent calc(50% + 850px))}
 }
@@ -116,7 +149,8 @@ footer span {margin-right:auto}
   .intro {padding:50px 0 116px}
   h1 {font-size:6.9vw}
   .button {padding:0 17px;gap:10px}
-  nav {gap:25px}
+  nav {gap:17px;font-size:15px}
+  .brand {font-size:19px;gap:8px}
   .pitch {max-width:44vw}
 }
 @media(max-width:760px){
@@ -153,7 +187,8 @@ footer span {margin-right:auto}
 }
 @media(max-width:380px){
   .bar {gap:10px}
-  .brand {white-space:nowrap;font-size:17px;gap:6px}
+  .brand {font-size:15px;gap:5px}
+  .brand img {width:18px}
   .resume {padding:8px 10px}
   .resume svg {display:none}
   .actions {gap:8px}

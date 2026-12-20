@@ -24,7 +24,7 @@ export default function Contact() {
           <path fillRule="evenodd" d="M0 0h18v13H0zm2 1v1h2v2h2v1h2v2h2V5h2V4h2V2h2V1zm-1 2v9h16V3h-2v2h-2v1h-2v2H7V6H5V5H3V3z"/>
         </svg>
         <h2>Have a project <em>in mind?</em></h2>
-        <p>Send me a short brief, your timeline and a rough budget.</p>
+        <p>Tell me what you want to build or which task you’d like to automate.</p>
         <div className="email">
           <a href={"mailto:" + email + "?subject=Project%20inquiry"}>{email} <ArrowUpRight size={21}/></a>
           <button onClick={copyEmail} aria-label="Copy email address" title="Copy email address">

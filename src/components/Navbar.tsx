@@ -8,12 +8,12 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   return (
     <header className="wrap bar" onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
-      <a className="brand" href="#home" aria-label="Yaseen Ron home" onClick={() => setOpen(false)}>
-        <Image src="/mark.svg" alt="" width={32} height={36} unoptimized/>Yaseen Ron
+      <a className="brand" href="#home" aria-label="Yaseen Works home" onClick={() => setOpen(false)}>
+        <Image src="/mark.svg" alt="" width={32} height={36} unoptimized/><span>Yaseen <em>Works</em></span>
       </a>
       <nav id="navigation" className={open ? "open" : ""}>
-        {["Work", "Experience", "Contact"].map(item =>
-          <a key={item} href={"#" + item.toLowerCase()} onClick={() => setOpen(false)}>{item}</a>
+        {["Work", "AI agents", "Experience", "Contact"].map(item =>
+          <a key={item} href={"#" + item.toLowerCase().replace(" ", "-")} onClick={() => setOpen(false)}>{item}</a>
         )}
       </nav>
       <a className="resume" href="/Yaseen_Ron.pdf" target="_blank" rel="noopener">Résumé <ArrowUpRight size={17}/></a>
