@@ -1,5 +1,6 @@
 "use client";
 
+import BookCall from "./BookCall";
 import { useState } from "react";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 
@@ -25,6 +26,7 @@ export default function Contact() {
         </svg>
         <h2>Have a project <em>in mind?</em></h2>
         <p>Tell me what you want to build or which task you’d like to automate.</p>
+        <BookCall email={email}/>
         <div className="email">
           <a href={"mailto:" + email + "?subject=Project%20inquiry"}>{email} <ArrowUpRight size={21}/></a>
           <button onClick={copyEmail} aria-label="Copy email address" title="Copy email address">

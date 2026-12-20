@@ -12,7 +12,7 @@ export default function Navbar() {
         <Image src="/mark.svg" alt="" width={32} height={36} unoptimized/><span>yaseen.<em>works</em></span>
       </a>
       <nav id="navigation" className={open ? "open" : ""}>
-        {["Work", "AI agents", "Experience", "Contact"].map(item =>
+        {["Work", "Services", "AI agents", "Experience", "Contact"].map(item =>
           <a key={item} href={"#" + item.toLowerCase().replace(" ", "-")} onClick={() => setOpen(false)}>{item}</a>
         )}
       </nav>

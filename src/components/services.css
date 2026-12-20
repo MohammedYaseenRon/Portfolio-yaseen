@@ -1,0 +1,136 @@
+#services {background:#101010;color:white}
+.serviceLayout {
+  display:grid;grid-template-columns:38% 55%;column-gap:7%;
+  grid-template-rows:auto auto auto;align-content:center;
+}
+.serviceHead,.serviceChoices button,.serviceToggle {display:flex;align-items:center}
+.serviceHead {justify-content:space-between;gap:12px;align-self:end}
+.serviceHead h2 {font-size:clamp(44px,4.5vw,68px)}
+.serviceToggle {
+  flex-shrink:0;width:44px;height:44px;justify-content:center;
+  border:1px solid #555;border-radius:50%;
+}
+.serviceToggle:hover {background:#383838}
+.serviceChoices {display:grid;margin:42px 0 25px;align-self:center}
+.serviceChoices button {
+  color:#aaa;gap:18px;padding:20px 0;font-size:clamp(20px,1.7vw,26px);
+  font-weight:520;letter-spacing:-.035em;border-bottom:1px solid #363636;
+}
+.serviceChoices button:first-child {border-top:1px solid #363636}
+.serviceChoices button[aria-pressed=true],.serviceChoices button:hover {color:white}
+.serviceChoices button[aria-pressed=true]:after {
+  content:"";width:8px;height:8px;background:#a4eeb8;margin-left:auto;
+  box-shadow:0 0 12px #a4eeb84d;
+}
+.serviceChoices span:last-child {display:none}
+.serviceCopy {display:grid;align-self:start}
+.serviceCopy p {grid-area:1/1;font-size:17px;color:#cbcbcb}
+.serviceCopy [aria-hidden=true] {visibility:hidden}
+.serviceStage {
+  grid-area:1/2/4/3;align-self:center;container-type:inline-size;
+  border-radius:18px;overflow:hidden;border:1px solid #363636;
+  background:radial-gradient(#ffffff16 1px,transparent 1px) center/19px 19px,
+    radial-gradient(ellipse at center,#303030,#171717 80%);
+}
+.serviceArt {
+  position:relative;display:grid;place-items:center;aspect-ratio:1.39;
+  font-size:2.85cqw;letter-spacing:-.02em;line-height:1.25;
+  --duration:7.5s;
+}
+.serviceArt svg {width:1.35em;height:1.35em;stroke-width:1.7}
+.serviceTime {position:absolute;bottom:0;left:0;width:100%;height:3px;background:#a4eeb8;transform-origin:left;animation:serviceClock var(--duration) linear forwards}
+.mockSurface {background:#fafaf8;color:#111;box-shadow:0 1.1em 2.6em #0004;border-radius:.85em}
+.serviceArt strong {font-size:1.6em;letter-spacing:-.055em;line-height:1.08}
+.serviceArt span {color:#555}
+.mockAction,.mockDone,.reviewFlag {display:flex;gap:.35em;align-items:center;justify-content:center;font-weight:600}
+.mockAction {position:relative;background:#151515;color:white;height:2.8em;border-radius:.55em}
+.mockDone {position:absolute;inset:0;border-radius:inherit;background:#b8f0c9;color:#133620;animation:confirmAction var(--duration) both}
+.serviceArt .demoCursor {position:absolute;width:2em;height:2em;right:.45em;bottom:-.8em;filter:drop-shadow(0 2px 2px #0004);animation:shopClick var(--duration) both}
+.shopDemo {width:82%;padding:0 1.3em 1.35em;position:relative}
+.shopHeader {display:flex;justify-content:space-between;align-items:center;padding:.8em .2em;border-bottom:1px solid #ddd}
+.shopHeader b {letter-spacing:-.065em;font-size:1.34em}
+.cartCount {position:absolute;right:1em;top:.6em;background:#171717;color:white;width:1.55em;line-height:1.55;text-align:center;font-size:.82em;border-radius:50%;font-style:normal;animation:cartAdd var(--duration) both}
+.shopProduct {display:grid;grid-template-columns:1fr 1fr;gap:1.4em;margin-top:1.3em}
+.productArt {display:grid;place-items:center;aspect-ratio:1/1;background:linear-gradient(135deg,#efefec,#d6d6d4);border-radius:.55em}
+.productArt .headphones {width:88%;height:auto;filter:drop-shadow(0 .45em .28em #0003);animation:liftProduct var(--duration) both}
+.productText {display:flex;flex-direction:column;justify-content:center;gap:.45em}
+.productText b {margin:.5em 0 .8em;font-size:1.18em}
+.appDemo {position:relative;width:82%}
+.bookingPanel {width:76%;display:grid;gap:.8em;padding:1.6em}
+.bookingPanel>svg {width:1.9em;height:1.9em}
+.slots {display:flex;gap:.45em;margin:.35em 0 .65em}
+.slots span {flex:1;padding:.75em 0;border-radius:.45em;border:1px solid #ccc;text-align:center}
+.slots span:nth-child(2) {animation:pickTime var(--duration) both}
+.bookingPanel .demoCursor {animation-name:bookClick}
+.bookingNotice {display:flex;align-items:center;gap:.85em;position:absolute;top:-11%;right:-3%;padding:1em 1.2em;transform-origin:right;animation:noticeIn var(--duration) both}
+.bookingNotice span {display:block;margin-top:.2em}
+.bookingNotice svg {background:#bcf0cb;padding:.45em;border-radius:50%;width:2.3em;height:2.3em}
+.invoiceDemo {width:90%;display:grid;grid-template-columns:38% 24% 38%;align-items:center}
+.invoice,.record {position:relative;padding:1.3em;display:grid;gap:.8em}
+.invoice hr {width:100%;border:0;border-top:1px dashed #aaa;margin:.15em 0}
+.invoice strong,.record strong {margin-bottom:.35em}
+.scan {position:absolute;top:0;left:3%;width:94%;height:3px;background:#227844;box-shadow:0 0 .9em #37db79;animation:scanInvoice var(--duration) both}
+.agentBridge {display:grid;justify-items:center;gap:.7em}
+.agentBridge svg:first-child {width:3em;height:3em;border:1px solid #666;border-radius:50%;padding:.55em;background:#101010}
+.agentBridge svg:last-child {animation:transfer var(--duration) both}
+.record>*:not(strong) {animation:recordIn var(--duration) both}
+.record span {animation-name:recordNumber}
+.record b:last-of-type {animation-name:recordTotal}
+.record .reviewFlag {animation-name:reviewIn;background:#bcf0cb;color:#133620;border-radius:.4em;padding:.5em 0;margin-top:.25em}
+.serviceStage[data-running=false] .serviceArt * {animation-play-state:paused}
+@keyframes serviceClock {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+@keyframes liftProduct {0%,16%,64%,100% {transform:none} 32%,49% {transform:translateY(-5%) rotate(-7deg)}}
+@keyframes shopClick {0%,12% {opacity:0;transform:translate(95%,135%)} 30%,49% {opacity:1;transform:none} 52% {transform:scale(.74)} 56%,65% {opacity:1;transform:none} 78%,100% {transform:translate(75%,125%);opacity:0}}
+@keyframes bookClick {0%,9% {opacity:0;transform:translate(60%,80%)} 20%,25% {opacity:1;transform:translate(-315%,-240%)} 28% {transform:translate(-315%,-240%) scale(.75)} 47% {transform:none} 52% {transform:scale(.74)} 56%,63% {opacity:1;transform:none} 76%,100% {opacity:0;transform:translate(80%,110%)}}
+@keyframes confirmAction {0%,52% {opacity:0} 57%,100% {opacity:1}}
+@keyframes cartAdd {0%,55% {transform:scale(0)} 61% {transform:scale(1.25)} 67%,100% {transform:none}}
+@keyframes pickTime {0%,27% {background:transparent} 31%,100% {background:#161616;color:white;border-color:#161616}}
+@keyframes noticeIn {0%,57% {opacity:0;transform:translateY(30%)} 66%,100% {opacity:1;transform:none}}
+@keyframes scanInvoice {0%,8% {opacity:0;top:5%} 12% {opacity:1} 36% {opacity:1;top:94%} 39%,100% {opacity:0;top:94%}}
+@keyframes transfer {0%,35% {transform:translateX(-60%);opacity:.3} 45% {opacity:1;color:#a4eeb8} 55%,100% {transform:translateX(60%);opacity:.65}}
+@keyframes recordIn {0%,43% {opacity:0} 50%,100% {opacity:1}}
+@keyframes recordNumber {0%,50% {opacity:0} 57%,100% {opacity:1}}
+@keyframes recordTotal {0%,57% {opacity:0} 64%,100% {opacity:1}}
+@keyframes reviewIn {0%,65% {opacity:0;transform:translateY(25%)} 73%,100% {opacity:1;transform:none}}
+@media(max-width:930px){
+  .serviceLayout {grid-template-columns:40% 55%;column-gap:5%}
+  .serviceChoices {margin:28px 0 20px}
+  .serviceChoices button {padding:16px 0}
+  .serviceCopy p {font-size:16px}
+}
+@media(max-width:760px){
+  .serviceLayout {display:flex;flex-direction:column;gap:26px}
+  .serviceHead {align-self:stretch}
+  .serviceHead h2 {font-size:clamp(36px,9vw,52px)}
+  .serviceChoices {display:flex;align-self:stretch;justify-content:space-between;margin:0;gap:10px}
+  .serviceChoices button {flex:1;justify-content:center;gap:8px;border-bottom:2px solid #444;font-size:16px;letter-spacing:-.025em;padding:12px 0}
+  .serviceChoices button:first-child {border-top:none}
+  .serviceChoices button[aria-pressed=true] {border-color:#fff}
+  .serviceChoices button[aria-pressed=true]:after,.serviceChoices span:first-of-type {display:none}
+  .serviceChoices span:last-child {display:inline}
+  .serviceChoices svg {width:18px}
+  .serviceStage {width:100%;max-width:560px;order:1}
+  .serviceArt {font-size:3.42cqw;aspect-ratio:1.15}
+  .shopDemo {width:94%;padding:0 .9em 1em}
+  .shopProduct {gap:.85em;margin-top:1em}
+  .productText b {margin:.3em 0}
+  .serviceArt strong {font-size:1.45em}
+  .appDemo {width:89%}
+  .bookingPanel {width:82%;padding:1.25em}
+  .bookingNotice {top:-13%;font-size:.93em}
+  .invoiceDemo {width:94%;grid-template-columns:39% 22% 39%}
+  .invoice,.record {padding:.75em}
+  .record .reviewFlag {font-size:.9em}
+}
+@media(max-width:400px){
+  .serviceChoices button {flex-direction:column;font-size:15px;gap:4px}
+  .serviceLayout {gap:20px}
+}
+.serviceStage[data-still=true] .serviceArt * {animation:none}
+.serviceStage[data-still=true] :is(.demoCursor,.serviceTime,.scan) {display:none}
+.serviceStage[data-still=true] .slots span:nth-child(2) {background:#161616;color:white}
+@media(prefers-reduced-motion:reduce){
+  .serviceArt * {animation:none!important}
+  .serviceArt .demoCursor,.serviceTime,.scan {display:none}
+  .slots span:nth-child(2) {background:#161616;color:white}
+}
