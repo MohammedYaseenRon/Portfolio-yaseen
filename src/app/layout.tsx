@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Yaseen Works | Websites, Apps & AI Agents",
+  title: "yaseen.works | Websites, Apps & AI Agents",
   description: "Yaseen Ron is a freelance full-stack developer based in India. Explore his websites, web and mobile apps, and examples of custom AI agents for everyday work.",
 };
 

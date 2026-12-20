@@ -1,0 +1,79 @@
+.sectionHead,.filters,.projectLinks,.projectLinks a,.paging,.paging button,.reel button {display:flex;align-items:center}
+.sectionHead {justify-content:space-between;gap:18px;margin-bottom:48px}
+.filters {gap:5px}
+.filters button {border-radius:24px;font-weight:500;padding:10px 19px;color:#494949}
+.filters button:hover {background:#eaeae8}
+.filters button[aria-pressed=true] {background:var(--ink);color:white}
+.showcase {display:grid;grid-template-columns:minmax(0,1.68fr) minmax(315px,1fr);gap:6%;align-items:center}
+#work [data-theme=ember] {--sky:#303350;--mid:#bc7974;--low:#ffbd78}
+#work [data-theme=dusk] {--sky:#242439;--mid:#827499;--low:#f9c1be}
+#work [data-theme=forest] {--sky:#122d38;--mid:#4d8686;--low:#e1e5b6}
+#work [data-theme=ocean] {--sky:#15264b;--mid:#5777a7;--low:#cedffa}
+.scene {
+  display:grid;place-items:center;position:relative;overflow:hidden;
+  background:url('/skyline.svg') center / 100% 100%,linear-gradient(var(--sky),var(--mid) 35%,var(--low) 70%);
+  aspect-ratio:1.48;border-radius:16px;width:100%;
+}
+.scene>svg {position:absolute;top:16px;right:16px;background:#0009;color:white;box-sizing:content-box;padding:11px;border-radius:50%;transition:transform .25s}
+.scene:hover>svg {transform:scale(1.12)}
+.device {position:relative;display:block;width:80%;border:6px solid #101013;border-radius:12px;background:black;box-shadow:0 0 0 1px #ffffff80,0 22px 40px #08081277;animation:loadProject .4s ease-out}
+.device img {width:100%;height:auto;display:block;border-radius:6px}
+.scene:not([data-theme=forest]) .device:after {content:"";position:absolute;left:-6%;bottom:-13px;width:112%;height:9px;background:linear-gradient(#e6e6ec,#a1a1ac 50%,#4a4a55);border-radius:2px 2px 12px 12px}
+.scene[data-theme=forest] .device {width:24%;border-radius:24px;overflow:hidden}
+.details article {animation:loadProject .4s ease-out}
+.category {color:#585858;font-size:16px}
+.details h3 {font-size:clamp(36px,3.7vw,58px);font-weight:590;letter-spacing:-.055em;margin:10px 0 18px}
+.details ul {display:flex;flex-wrap:wrap;gap:7px 16px;list-style:none;padding:0;margin:22px 0 32px;font-size:14px;color:#555}
+.projectLinks {gap:24px;flex-wrap:wrap}
+.projectLinks a {gap:8px;font-weight:570}
+.projectLinks a:first-child {background:#121212;color:#fff;border-radius:26px;padding:13px 20px}
+.paging {margin-top:36px;gap:10px}
+.paging button {justify-content:center;border:1px solid #ccc;width:42px;height:42px;border-radius:50%}
+.paging button:hover {background:#e7e7e4}
+.paging span {margin-left:10px;font-variant-numeric:tabular-nums;color:#555}
+.reel {display:grid;grid-template-columns:repeat(auto-fit,minmax(20%,1fr));gap:16px;margin-top:38px}
+.reel button {position:relative;gap:15px;font-size:18px;letter-spacing:-.03em;font-weight:580;padding:20px 0;border-top:2px solid #ddd;color:#616161}
+.reel button span {display:grid;width:72px;height:48px;place-items:center;border-radius:5px;overflow:hidden;background:linear-gradient(140deg,var(--sky),var(--low));filter:grayscale(1);transition:filter .25s}
+.reel img {width:85%;height:auto;border-radius:2px}
+.reel [data-theme=forest] img {width:27%}
+.reel button[aria-pressed=true],.reel button:hover {border-color:#121212;color:#111}
+.reel button[aria-pressed=true] span,.reel button:hover span {filter:none}
+@keyframes loadProject {from {opacity:.3;transform:translateY(10px)}}
+@media(max-width:1080px){
+  .showcase {gap:4%;grid-template-columns:1.35fr 1fr}
+  .reel button {font-size:16px;gap:10px}
+  .reel button span {width:55px;height:38px}
+  .paging {margin-top:24px}
+  .projectLinks {gap:15px}
+}
+@media(max-width:850px){
+  .sectionHead {flex-wrap:wrap;margin-bottom:28px}
+  .showcase {grid-template-columns:1fr;gap:28px}
+  .details {position:relative}
+  .details h3 {margin:8px 0 14px}
+  .paging {position:absolute;right:0;top:0;margin:0}
+  .paging span {display:none}
+  .reel {grid-template-columns:repeat(2,1fr);gap:4px 16px;margin-top:32px}
+  .reel button {padding:14px 0}
+}
+@media(max-width:520px){
+  .filters button {padding:8px 16px}
+  .scene {border-radius:10px}
+  .scene>svg {padding:6px;top:7px;right:7px;width:15px;height:15px}
+  .device {border-width:3px;border-radius:7px}
+  .scene[data-theme=forest] .device {border-radius:12px}
+  .scene:not([data-theme=forest]) .device:after {height:5px;bottom:-7px}
+  .paging button {width:36px;height:36px}
+  .details h3 {font-size:clamp(29px,8.2vw,36px)}
+  .reel button {font-size:14px;gap:7px}
+  .reel button span {width:38px;height:30px}
+  .projectLinks {font-size:15px}
+  .projectLinks a:first-child {padding:12px 15px}
+}
+@media(max-width:365px){
+  .reel button span {display:none}
+  .paging {gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .details article,.device {animation:none}
+}
